@@ -1,0 +1,15 @@
+**/node_modules
+**/.output
+**/.nitro
+**/.tanstack
+**/.turbo
+**/.vercel
+**/.source
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+**/.DS_Store
