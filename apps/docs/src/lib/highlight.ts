@@ -1,27 +1,17 @@
-import { createHighlighter, type Highlighter } from "shiki";
+import { createHighlighter } from "shiki";
 
-let highlighter: Highlighter | null = null;
-
-async function getHighlighter(): Promise<Highlighter> {
-  if (!highlighter) {
-    highlighter = await createHighlighter({
-      themes: ["vesper", "vitesse-light"],
-      langs: ["tsx", "html"],
-    });
-  }
-  return highlighter;
+function createCodeHighlighter() {
+  return createHighlighter({ themes: ["github-dark-default"], langs: ["tsx"] });
 }
+let highlighter: ReturnType<typeof createCodeHighlighter> | undefined;
 
-export async function highlight(
-  code: string,
-  lang: "tsx" | "html",
-): Promise<string> {
-  const h = await getHighlighter();
-  return h.codeToHtml(code, {
-    lang,
-    themes: {
-      dark: "vesper",
-      light: "vitesse-light",
-    },
+export async function highlight(code: string) {
+  highlighter ??= createCodeHighlighter();
+  const { tokens } = (await highlighter).codeToTokens(code, {
+    lang: "tsx",
+    theme: "github-dark-default",
   });
+  return tokens.map((line) =>
+    line.map(({ offset, color, content }) => ({ offset, color, content })),
+  );
 }
