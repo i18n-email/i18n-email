@@ -1,0 +1,80 @@
+.author {
+  --ink: #9af5ca;
+  display: grid;
+  grid-template-columns: minmax(210px, 300px) minmax(0, 500px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(40px, 6vw, 80px);
+  padding: clamp(32px, 5vw, 70px) 0 clamp(80px, 10vw, 144px);
+}
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+.author h2 {
+  font-size: clamp(40px, 4.6vw, 64px);
+  letter-spacing: -0.06em;
+  font-weight: 550;
+  line-height: 1.1;
+  margin: 18px 0;
+}
+.bio {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #b2b2b7;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.links {
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+  flex-wrap: wrap;
+  margin-top: 20px;
+  list-style: none;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 44px;
+}
+.links svg:last-child {
+  color: #818187;
+}
+.links a:hover,
+.links a:hover svg:last-child {
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .author {
+    grid-template-columns: minmax(0, 480px);
+    text-align: center;
+    gap: 32px;
+  }
+  .portrait {
+    width: min(66%, 215px);
+  }
+  .eyebrow,
+  .links {
+    justify-content: center;
+  }
+  .bio {
+    font-size: 16px;
+    text-wrap: balance;
+  }
+}

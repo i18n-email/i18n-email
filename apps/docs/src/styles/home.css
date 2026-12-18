@@ -1,0 +1,537 @@
+.landing {
+  --line: #272729;
+  --muted: #a1a1a6;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
+  background: #080808;
+  color: #fafafa;
+  min-height: 100vh;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.landing :is(button, select) {
+  cursor: pointer;
+}
+.landing :focus-visible,
+.landing label:focus-within {
+  outline: 2px solid #afffd8;
+  outline-offset: 3px;
+}
+.landing :is(nav, main, footer) {
+  width: min(1160px, 100% - 96px);
+  margin: auto;
+}
+.landing
+  :is(
+    nav,
+    .brand,
+    nav button,
+    .actions,
+    .actions > *,
+    .bar,
+    .bar label,
+    footer,
+    .mail-globe button
+  ) {
+  display: flex;
+  align-items: center;
+}
+.landing header {
+  border-bottom: 1px solid var(--line);
+}
+.landing nav {
+  height: 72px;
+  gap: 30px;
+  font-size: 14px;
+  color: #bbb;
+}
+.landing nav a:hover,
+.landing footer a:hover,
+.landing .bar button:hover {
+  color: white;
+}
+.landing .brand {
+  color: white;
+  font-size: 21px;
+  letter-spacing: -1px;
+  font-weight: 600;
+  gap: 10px;
+  margin-right: 14px;
+}
+.landing nav button {
+  margin-left: auto;
+  background: #111;
+  border: 1px solid var(--line);
+  padding: 6px 8px 6px 11px;
+  gap: 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.landing kbd {
+  margin-left: 48px;
+  font: 11px var(--mono);
+  padding: 3px 5px;
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+.landing .hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(530px, 44vw, 610px);
+}
+.landing .intro {
+  z-index: 1;
+  padding: 58px 0;
+}
+.landing h1 {
+  font-size: clamp(58px, 5.95vw, 84px);
+  font-weight: 550;
+  line-height: 1.02;
+  letter-spacing: -0.073em;
+  margin-bottom: 22px;
+}
+.landing h1 span {
+  background: linear-gradient(#f4f4f4, #888);
+  color: transparent;
+  background-clip: text;
+}
+.landing .hero p {
+  font-size: clamp(17px, 1.45vw, 20px);
+  max-width: min(460px, 46vw);
+  letter-spacing: -0.021em;
+  line-height: 1.55;
+  color: #adadb2;
+}
+.landing .actions {
+  margin-top: 32px;
+  gap: 12px;
+}
+.landing .actions > * {
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #333;
+  border-radius: 9px;
+  padding: 0 18px;
+  height: 46px;
+  background: #111;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.landing .actions > a {
+  background: #fafafa;
+  color: #090909;
+  border-color: white;
+  font-weight: 600;
+}
+.landing .actions > a:hover {
+  background: #ddd;
+}
+.landing .actions button:hover,
+.landing nav button:hover,
+.landing .bar label:hover {
+  border-color: #666;
+}
+.landing .actions code {
+  font: 13px var(--mono);
+  color: #eaeaea;
+}
+.landing .copy {
+  position: relative;
+}
+.landing .copy svg {
+  color: #aaa;
+}
+.landing .copy span:not(:empty) {
+  position: absolute;
+  bottom: 105%;
+  right: 0;
+  background: #eee;
+  color: black;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.mail-globe {
+  width: 52%;
+  aspect-ratio: 6 / 5;
+  position: absolute;
+  right: -2%;
+  isolation: isolate;
+  z-index: 2;
+  pointer-events: none;
+}
+.mail-globe:before {
+  content: "";
+  position: absolute;
+  inset: -1%;
+  background:
+    linear-gradient(#ffffff10 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse, #000 43%, transparent 72%);
+}
+.mail-globe .earth {
+  position: absolute;
+  inset: 4% auto auto 11.666%;
+  width: 76.667%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    url(/earth.webp) center / cover,
+    radial-gradient(at 30% 20%, #22252a, #0d0e10 55%, #050505 80%);
+  box-shadow:
+    inset 14px 16px 40px #b5d6ff21,
+    inset 1px 1px 3px #ddedff80,
+    0 -15px 72px #cde1ff14;
+  mask-image: linear-gradient(black 54%, #0008 83%, transparent);
+}
+.mail-globe > svg {
+  position: absolute;
+  width: 100%;
+  overflow: visible;
+}
+.mail-globe .beacon {
+  filter: drop-shadow(0 0 6px #68ffb8);
+}
+.mail-globe .signal {
+  filter: drop-shadow(0 0 4px white);
+}
+.mail-globe button {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  min-height: 36px;
+  font: 12px var(--mono);
+  letter-spacing: 0.045em;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid #48494a;
+  background: linear-gradient(160deg, #28282a, #101011);
+  box-shadow:
+    0 6px 20px #0009,
+    inset 0 1px #ffffff12;
+}
+.mail-globe button:hover,
+.mail-globe button:focus-visible,
+.mail-globe button[aria-pressed="true"] {
+  border-color: #94f7c9;
+  background: linear-gradient(150deg, #213d32, #0c1914);
+  color: #acffda;
+  box-shadow: 0 0 22px #79ffc62b;
+}
+.globe-preview {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  width: min(80%, 285px);
+  background: linear-gradient(135deg, #202223f5, #101111f5);
+  border: 1px solid #ffffff30;
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 10px 32px #0009;
+}
+.globe-preview:hover {
+  border-color: #ffffff80;
+}
+.globe-preview svg {
+  color: #9af5ca;
+  flex-shrink: 0;
+}
+.globe-preview svg:last-child {
+  margin-left: auto;
+  color: #aaa;
+}
+.globe-preview small {
+  font-size: 12px;
+  color: #bbb;
+}
+.globe-preview strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+#email-example {
+  scroll-margin-top: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .globe-preview strong {
+    animation: reveal-subject 0.25s ease-out;
+  }
+  @keyframes reveal-subject {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .mail-globe .signal {
+    animation: transmit 5s linear infinite;
+  }
+  @keyframes transmit {
+    from {
+      stroke-dashoffset: 6;
+    }
+    to {
+      stroke-dashoffset: -94;
+    }
+  }
+}
+.landing .example {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  border: 1px solid #303033;
+  background: #0e0e0f;
+  border-radius: 16px;
+  box-shadow: 0 0 0 6px #ffffff06;
+  overflow: hidden;
+  position: relative;
+}
+.landing .source {
+  min-width: 0;
+}
+.landing .bar {
+  height: 55px;
+  padding: 0 23px;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  background: #121213;
+  color: #d2d2d2;
+}
+.landing .source .bar {
+  gap: 24px;
+  color: var(--muted);
+}
+.landing .bar button[aria-pressed] {
+  height: 100%;
+  border-bottom: 2px solid transparent;
+}
+.landing .bar button[aria-pressed="true"] {
+  color: white;
+  border-color: white;
+}
+.landing .bar .copy {
+  margin-left: auto;
+  padding: 7px;
+}
+.landing .bar label {
+  margin-left: auto;
+  position: relative;
+  gap: 8px;
+  border-radius: 7px;
+  border: 1px solid #363638;
+  padding: 5px 9px;
+  font-size: 13px;
+  background: #1a1a1c;
+}
+.landing .bar select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.landing .snippet pre {
+  padding: 26px;
+  overflow: auto;
+  font: 13.5px / 1.85 var(--mono);
+  counter-reset: line;
+}
+.landing .snippet .line:before {
+  display: inline-block;
+  counter-increment: line;
+  content: counter(line);
+  width: 2ch;
+  text-align: right;
+  margin-right: 24px;
+  color: #696970;
+}
+
+.landing .result {
+  border-left: 1px solid var(--line);
+  background:
+    radial-gradient(#282829 0.9px, transparent 1px) 0 0 / 14px 14px,
+    #0b0b0c;
+  display: flex;
+  flex-direction: column;
+}
+.landing .paper {
+  margin: auto 9%;
+  background: linear-gradient(140deg, #1c1c1e, #121213);
+  border: 1px solid #343437;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px #0004;
+  padding: 30px;
+}
+.landing .paper h2 {
+  font-size: 24px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  margin: 20px 0 6px;
+}
+.landing .paper p {
+  color: #aaaab0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.landing .paper span {
+  display: inline-block;
+  margin-top: 20px;
+  background: white;
+  color: black;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+.landing .plain :is(h2, p) {
+  font: 14px / 1.6 var(--mono);
+  margin: 0 0 12px;
+}
+.landing footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+.landing footer .brand {
+  margin-right: auto;
+}
+
+@media (max-width: 1080px) {
+  .landing :is(nav, main, footer) {
+    width: calc(100% - 56px);
+  }
+  .landing .snippet pre {
+    font-size: 12px;
+    padding: 18px;
+  }
+  .landing .paper {
+    margin: 20px;
+    padding: 24px;
+  }
+}
+@media (max-width: 850px) {
+  .landing .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .landing .intro {
+    padding: 60px 0 18px;
+  }
+  .landing .hero p {
+    max-width: 450px;
+  }
+  .landing .actions {
+    justify-content: center;
+  }
+  .mail-globe {
+    position: relative;
+    right: auto;
+    width: min(100%, 480px);
+    margin-bottom: 20px;
+  }
+  .landing .example {
+    grid-template-columns: 100%;
+  }
+  .landing .result {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .landing nav button :is(span, kbd) {
+    display: none;
+  }
+  .landing nav button {
+    background: none;
+    border: none;
+    padding: 6px;
+  }
+}
+@media (max-width: 620px) {
+  .landing :is(nav, main, footer) {
+    width: calc(100% - 36px);
+  }
+  .landing nav {
+    height: 62px;
+    gap: 16px;
+  }
+  .landing .brand {
+    font-size: 18px;
+    margin-right: 0;
+  }
+  .landing .api-link {
+    display: none;
+  }
+  .landing h1 {
+    font-size: 11.9vw;
+  }
+  .landing .hero p {
+    font-size: 16px;
+    text-wrap: balance;
+  }
+  .landing .actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .landing .actions > * {
+    font-size: 13px;
+    padding: 0 11px;
+    gap: 8px;
+    height: 42px;
+  }
+  .landing .actions code {
+    font-size: 12px;
+  }
+  .landing .actions .copy svg:first-child {
+    display: none;
+  }
+  .mail-globe button {
+    font-size: 10px;
+    gap: 5px;
+    padding: 5px 7px;
+  }
+  .globe-preview {
+    bottom: 7%;
+    padding: 9px 12px;
+    gap: 9px;
+  }
+  .globe-preview strong {
+    font-size: 14px;
+  }
+  .globe-preview small {
+    font-size: 11px;
+  }
+  .landing .bar,
+  .landing .source .bar {
+    gap: 14px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .landing .snippet pre {
+    font-size: 11px;
+    padding: 14px;
+  }
+  .landing .snippet .line:before {
+    display: none;
+  }
+  .landing .paper {
+    margin: 16px;
+    padding: 20px;
+  }
+  .landing footer .brand {
+    flex-basis: 100%;
+  }
+}
